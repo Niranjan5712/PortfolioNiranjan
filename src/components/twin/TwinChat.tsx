@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactEle
 import { BotFace } from '@/components/common/BotFace'
 import { TypedText } from '@/components/twin/TypedText'
 import { BOT_NAME } from '@/data/twin'
-import { useCycle } from '@/hooks/useCycle'
 import type { TwinChat as TwinChatState } from '@/hooks/useTwinChat'
 import type { ChatMessage } from '@/lib/twin/chatState'
 import { cn } from '@/lib/utils'
@@ -15,10 +14,11 @@ interface TwinChatProps {
   teasers: SuggestedQuestion[]
 }
 
-const TEASER_DELAY_MS = 4500
-const TEASER_CYCLE_MS = 8000
+// One gentle nudge, once: it appears after a pause, hides itself, and never shows on phones.
+const TEASER_DELAY_MS = 6000
+const TEASER_VISIBLE_MS = 9000
 const PANEL_LABEL = `Chat with ${BOT_NAME}`
-const STATUS_TEXT = { idle: 'Online now', thinking: 'Thinking…', talking: 'Typing…' } as const
+const STATUS_TEXT = { idle: 'Quick answers', thinking: 'Thinking…', talking: 'Typing…' } as const
 
 function lastAnswer(messages: ChatMessage[]): string {
   return [...messages].reverse().find((m) => m.role === 'bot' && m.status === 'done')?.text ?? ''
@@ -82,12 +82,15 @@ export function TwinChat({ chat, suggestions, teasers }: TwinChatProps): ReactEl
   const [isTeaserDismissed, setIsTeaserDismissed] = useState(false)
 
   const showTeaser = isTeaserReady && !isTeaserDismissed && !hasOpened
-  const teaserIndex = useCycle(teasers.length, TEASER_CYCLE_MS, showTeaser)
-  const teaser = teasers[teaserIndex]
+  const teaser = teasers[0]
 
   useEffect(() => {
-    const id = window.setTimeout(() => setIsTeaserReady(true), TEASER_DELAY_MS)
-    return () => window.clearTimeout(id)
+    const show = window.setTimeout(() => setIsTeaserReady(true), TEASER_DELAY_MS)
+    const hide = window.setTimeout(() => setIsTeaserDismissed(true), TEASER_DELAY_MS + TEASER_VISIBLE_MS)
+    return () => {
+      window.clearTimeout(show)
+      window.clearTimeout(hide)
+    }
   }, [])
 
   useEffect(() => {
@@ -124,8 +127,7 @@ export function TwinChat({ chat, suggestions, teasers }: TwinChatProps): ReactEl
     <>
       {showTeaser && teaser && (
         <div
-          key={teaserIndex}
-          className="fixed right-5 bottom-[96px] z-[70] flex max-w-[min(300px,calc(100vw-40px))] items-start gap-1 rounded-[20px] rounded-br-md border border-line bg-surface py-2 pr-2 pl-4 text-left shadow-[0_20px_50px_-20px_color-mix(in_srgb,var(--iris)_60%,transparent)] motion-safe:animate-fade-up motion-safe:[animation-duration:.6s]"
+          className="fixed right-5 max-sm:hidden bottom-[96px] z-[70] flex max-w-[min(300px,calc(100vw-40px))] items-start gap-1 rounded-[20px] rounded-br-md border border-line bg-surface py-2 pr-2 pl-4 text-left shadow-[0_20px_50px_-20px_color-mix(in_srgb,var(--iris)_60%,transparent)] motion-safe:animate-fade-up motion-safe:[animation-duration:.6s]"
           data-testid="twin-teaser"
         >
           <button
@@ -191,7 +193,7 @@ export function TwinChat({ chat, suggestions, teasers }: TwinChatProps): ReactEl
           <BotFace className="size-11 shrink-0" mood={mood} followPointer={isOpen} />
           <div className="min-w-0 flex-1">
             <p className="m-0 text-[16px] leading-tight font-semibold">
-              {BOT_NAME} <span className="font-normal text-white/70">· Niranjan’s AI assistant</span>
+              {BOT_NAME} <span className="font-normal text-white/70">· quick answers about Niranjan</span>
             </p>
             <p className="m-0 mt-0.5 flex items-center gap-1.5 text-[13px] text-white/80" data-testid="twin-status">
               <span

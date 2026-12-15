@@ -73,14 +73,14 @@ export function HowIShip({ steps, funnelProducts }: HowIShipProps): ReactElement
       const mm = gsap.matchMedia()
 
       mm.add('(min-width: 1024px)', () => {
+        // Plays as the section scrolls past, without pinning the page in place.
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
           scrollTrigger: {
             trigger: stageRef.current,
-            start: 'center 54%',
-            end: '+=150%',
-            pin: true,
-            scrub: 0.6,
+            start: 'top 75%',
+            end: 'bottom 45%',
+            scrub: 0.5,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const step = activeStepFor(self.progress)
@@ -122,7 +122,7 @@ export function HowIShip({ steps, funnelProducts }: HowIShipProps): ReactElement
       <SectionHeading
         eyebrow="How I ship"
         className="mb-[clamp(32px,5vw,56px)] max-w-[820px]"
-        title={`10+ ideas in. ${funnelProducts.length} shipped products out.`}
+        title={`10+ ideas in. ${funnelProducts.length} products delivered.`}
         description="At Xerago, the CEO, COO and CTO pitch ideas. My job is to find the ones worth building, make them buildable, and get them into clients’ hands."
       />
       <div
@@ -142,7 +142,7 @@ export function HowIShip({ steps, funnelProducts }: HowIShipProps): ReactElement
               <li
                 key={s.id}
                 data-state={stepState(i, activeStep)}
-                className="group/step relative grid grid-cols-[44px_1fr] items-start gap-3.5 transition-opacity duration-500 data-[state=upcoming]:opacity-35"
+                className="group/step relative grid grid-cols-[44px_1fr] items-start gap-3.5 transition-opacity duration-500 data-[state=upcoming]:opacity-70"
               >
                 <b className="relative grid size-11 place-items-center rounded-[14px] bg-iris-soft font-bold text-iris transition-all duration-500 ease-out-expo group-data-[state=current]/step:scale-110 group-data-[state=current]/step:bg-iris group-data-[state=current]/step:text-white group-data-[state=current]/step:shadow-[0_0_0_6px_var(--iris-soft)] group-data-[state=done]/step:bg-iris group-data-[state=done]/step:text-white">
                   {i + 1}

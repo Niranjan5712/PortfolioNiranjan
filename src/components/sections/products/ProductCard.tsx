@@ -30,11 +30,11 @@ export function ProductCard({ product, index }: ProductCardProps): ReactElement 
       aria-labelledby={headingId}
       data-poster
       style={{ '--c': ACCENTS[product.accent] } as CSSProperties}
-      className="w-[min(440px,84vw)] flex-none snap-center poster-stage:col-start-1 poster-stage:row-start-1 poster-stage:w-[min(500px,58vw)] poster-stack:w-full poster-stack:max-w-[460px]"
+      className="w-full"
     >
       <div
         ref={tiltRef}
-        className="tilt relative flex h-full flex-col gap-4 rounded-[30px] border border-line bg-surface p-7 hover:shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--c)_55%,transparent)] poster-stage:shadow-[0_50px_90px_-40px_rgba(20,24,51,.45)] poster-stack:shadow-[0_30px_60px_-36px_rgba(20,24,51,.4)]"
+        className="tilt relative flex h-full flex-col gap-4 rounded-[30px] border border-line bg-surface p-7 hover:shadow-[0_30px_60px_-30px_color-mix(in_srgb,var(--c)_55%,transparent)]"
       >
         <span aria-hidden className="tilt-glare" />
         <div className="flex items-start justify-between gap-3">
@@ -76,7 +76,7 @@ export function ProductCard({ product, index }: ProductCardProps): ReactElement 
         <div className="mt-auto border-t border-dashed border-line pt-4">
           <p className="m-0 text-[12px] font-semibold tracking-[0.12em] text-(color:--c) uppercase">Impact</p>
           <div className="mt-1 flex items-baseline gap-2.5">
-            <strong className="text-[34px] leading-none tracking-[-0.04em] whitespace-nowrap">{product.result.value}</strong>
+            <strong className="shrink-0 text-[34px] leading-none tracking-[-0.04em] whitespace-nowrap">{product.result.value}</strong>
             <span className="text-sm leading-snug text-ink-soft">{product.result.label}</span>
           </div>
         </div>

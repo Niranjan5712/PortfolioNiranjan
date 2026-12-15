@@ -52,14 +52,13 @@ describe('ProjectorBeam', () => {
 describe('ProductLine', () => {
   it('renders every product card under a count-based headline', () => {
     render(<ProductLine products={profile.products} />)
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('8 AI products. Every one shipped.')
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('8 AI products, from idea to delivery.')
     expect(screen.getAllByRole('article')).toHaveLength(8)
   })
 
-  it('sets the posters in a cinema with a film strip, projector and frame counter', () => {
+  it('lays the products out as a plain grid with no pinned film strip', () => {
     const { container } = render(<ProductLine products={profile.products} />)
-    expect(container.querySelector('[data-film-strip]')).toBeInTheDocument()
-    expect(container.querySelector('[data-projector]')).toBeInTheDocument()
-    expect(screen.getByText('Frame')).toBeInTheDocument()
+    expect(container.querySelector('[data-film-strip]')).not.toBeInTheDocument()
+    expect(container.querySelector('[data-poster-stage]')).not.toBeInTheDocument()
   })
 })

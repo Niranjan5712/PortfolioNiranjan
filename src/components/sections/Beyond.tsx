@@ -124,10 +124,6 @@ export function Beyond({ content }: BeyondProps): ReactElement {
             <span className="absolute inset-x-0 bottom-0 h-1/2 bg-[radial-gradient(60%_80%_at_50%_100%,color-mix(in_srgb,var(--iris)_35%,transparent),transparent_70%)]" />
           </div>
 
-          <p className="m-0 mb-3 inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.18em] text-white/70 uppercase">
-            <i className="size-2 animate-pulse rounded-full bg-rose motion-reduce:animate-none" />
-            Live events
-          </p>
           <h3 className="m-0 mb-2.5 text-[26px] tracking-[-0.03em]">{content.title}</h3>
           <p className="m-0 max-w-[52ch] text-white/75">{content.detail}</p>
           <div className="mt-6 flex gap-10">

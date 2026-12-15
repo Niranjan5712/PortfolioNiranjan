@@ -104,29 +104,32 @@ describe('TwinChat (animated)', () => {
     expect(screen.getByTestId('twin-status')).toHaveTextContent('Typing…')
 
     advance(30000)
-    expect(screen.getByTestId('twin-status')).toHaveTextContent('Online now')
+    expect(screen.getByTestId('twin-status')).toHaveTextContent('Quick answers')
     expect(screen.getByTestId('twin-answer')).toHaveTextContent('Best Innovation')
   })
 
-  it('shows teasers after a pause, cycles them, and opens with the teased question', async () => {
+  it('shows one teaser after a pause, hides it on its own, and opens chat when tapped', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
-    render(<Harness />)
+    const first = render(<Harness />)
     expect(screen.queryByTestId('twin-teaser')).not.toBeInTheDocument()
 
-    act(() => jest.advanceTimersByTime(4600))
+    act(() => jest.advanceTimersByTime(6100))
     expect(screen.getByTestId('twin-teaser')).toHaveTextContent(TWIN_TEASERS[0].label)
-    act(() => jest.advanceTimersByTime(8000))
-    expect(screen.getByTestId('twin-teaser')).toHaveTextContent(TWIN_TEASERS[1].label)
-
-    await user.click(screen.getByRole('button', { name: TWIN_TEASERS[1].label }))
+    act(() => jest.advanceTimersByTime(9000))
     expect(screen.queryByTestId('twin-teaser')).not.toBeInTheDocument()
-    expect(within(conversation()).getByText(TWIN_TEASERS[1].question)).toBeInTheDocument()
+    first.unmount()
+
+    render(<Harness />)
+    act(() => jest.advanceTimersByTime(6100))
+    await user.click(screen.getByRole('button', { name: TWIN_TEASERS[0].label }))
+    expect(screen.queryByTestId('twin-teaser')).not.toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: /Ninja/i, hidden: true })).toBeInTheDocument()
   })
 
   it('lets visitors dismiss the teaser', async () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     render(<Harness />)
-    act(() => jest.advanceTimersByTime(4600))
+    act(() => jest.advanceTimersByTime(6100))
     await user.click(screen.getByRole('button', { name: 'Dismiss' }))
     expect(screen.queryByTestId('twin-teaser')).not.toBeInTheDocument()
   })

@@ -48,9 +48,9 @@ describe('Journey', () => {
     })
   })
 
-  it('replaces the education card with the engineer-to-product morph', () => {
-    const { container } = render(<Journey roles={profile.roles} />)
-    expect(container).not.toHaveTextContent(profile.education.degree)
+  it('shows the degree under the experience timeline, beside the engineer-to-product morph', () => {
+    const { container } = render(<Journey roles={profile.roles} education={profile.education} />)
+    expect(container.querySelector('[data-education]')).toHaveTextContent(profile.education.degree)
     expect(container.querySelector('[data-code-to-roadmap]')).toBeInTheDocument()
   })
 })

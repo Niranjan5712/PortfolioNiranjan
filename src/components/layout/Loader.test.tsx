@@ -20,6 +20,7 @@ async function advance(ms: number): Promise<void> {
 describe('Loader', () => {
   beforeEach(() => {
     jest.useFakeTimers()
+    window.sessionStorage.clear()
     document.documentElement.dataset.loading = ''
   })
 
@@ -51,7 +52,7 @@ describe('Loader', () => {
     expect(screen.queryByTestId('loader')).not.toBeInTheDocument()
   })
 
-  it('plays the full greeting again on every load', async () => {
+  it('plays only once per session', async () => {
     const first = render(<Loader firstName="Niranjan" />)
     await advance(greetingsDurationMs())
     await advance(LOADER_TIMING.welcomeMs)
@@ -60,8 +61,19 @@ describe('Loader', () => {
     first.unmount()
 
     render(<Loader firstName="Niranjan" />)
-    expect(screen.getByTestId('loader')).toHaveAttribute('data-phase', 'greeting')
-    expect(screen.getByTestId('loader-greeting')).toHaveTextContent('Hello')
+    await advance(0)
+    expect(screen.queryByTestId('loader')).not.toBeInTheDocument()
+    expect(document.documentElement).not.toHaveAttribute('data-loading')
+  })
+
+  it('gets out of the way as soon as the visitor taps, scrolls or presses a key', async () => {
+    render(<Loader firstName="Niranjan" />)
+    act(() => {
+      window.dispatchEvent(new Event('pointerdown'))
+    })
+    expect(screen.getByTestId('loader')).toHaveAttribute('data-phase', 'leaving')
+    await advance(LOADER_TIMING.exitMs)
+    expect(screen.queryByTestId('loader')).not.toBeInTheDocument()
   })
 
   it('shows no progress bar while greeting', () => {

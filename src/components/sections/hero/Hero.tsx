@@ -16,8 +16,9 @@ interface HeroProps {
 }
 
 const DIAL_CIRCUMFERENCE = 2 * Math.PI * 22
-const PIN_LENGTH = '+=170%'
-const OUTLINE_WORD = 'ai product manager · ai product manager · '
+// Kept short so the hero holds for about one screen of scrolling, not two.
+const PIN_LENGTH = '+=90%'
+const OUTLINE_WORD = 'ai products · ai products · '
 
 function SplitWord({ text, offset }: { text: string; offset: number }): ReactElement {
   return (

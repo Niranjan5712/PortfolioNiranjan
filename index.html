@@ -4,13 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Niranjan Sivakumar — AI Product Manager</title>
-    <meta name="description" content="Niranjan Sivakumar, AI Technical Product Analyst in Chennai. 8 AI products taken from idea to delivery across enterprise and defence." />
+    <title>Niranjan Sivakumar · AI Technical Product Analyst</title>
+    <meta name="description" content="Niranjan Sivakumar is an AI Technical Product Analyst in Chennai who has helped take 8 AI products from idea to delivery for enterprise clients, the Indian Army and the Indian Navy." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Niranjan Sivakumar · AI Technical Product Analyst" />
+    <meta property="og:description" content="AI products from idea to delivery for enterprise clients, the Indian Army and the Indian Navy." />
+    <meta property="og:url" content="https://niranjan5712.github.io/PortfolioNiranjan/" />
+    <meta name="twitter:card" content="summary" />
     <script>
       try {
         var t = localStorage.getItem('theme');
         if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.loading = '';
+        var seen = false;
+        try { seen = sessionStorage.getItem('portfolio:intro-seen') === '1'; } catch (e) {}
+        if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.dataset.loading = '';
       } catch (e) {}
     </script>
   </head>

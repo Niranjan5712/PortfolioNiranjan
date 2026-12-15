@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactElement } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
-import { GREETINGS, LOADER_TIMING, greetingDelay } from '@/lib/loaderSequence'
+import { GREETINGS, LOADER_TIMING, greetingDelay, hasSeenLoader, markLoaderSeen } from '@/lib/loaderSequence'
 
 interface LoaderProps {
   firstName: string
@@ -41,7 +41,9 @@ function Welcome({ firstName }: WelcomeProps): ReactElement {
 
 export function Loader({ firstName }: LoaderProps): ReactElement | null {
   const reducedMotion = usePrefersReducedMotion()
-  const [phase, setPhase] = useState<LoaderPhase>(() => (reducedMotion ? LOADER_PHASES.done : LOADER_PHASES.greeting))
+  const [phase, setPhase] = useState<LoaderPhase>(() =>
+    reducedMotion || hasSeenLoader() ? LOADER_PHASES.done : LOADER_PHASES.greeting,
+  )
   const [index, setIndex] = useState(0)
 
   useEffect(() => {
@@ -70,8 +72,22 @@ export function Loader({ firstName }: LoaderProps): ReactElement | null {
   }, [phase])
 
   useEffect(() => {
+    if (phase !== LOADER_PHASES.greeting && phase !== LOADER_PHASES.welcome) return
+    const skip = (): void => setPhase(LOADER_PHASES.leaving)
+    window.addEventListener('pointerdown', skip)
+    window.addEventListener('keydown', skip)
+    window.addEventListener('wheel', skip, { passive: true })
+    return () => {
+      window.removeEventListener('pointerdown', skip)
+      window.removeEventListener('keydown', skip)
+      window.removeEventListener('wheel', skip)
+    }
+  }, [phase])
+
+  useEffect(() => {
     if (phase !== LOADER_PHASES.leaving && phase !== LOADER_PHASES.done) return
     delete document.documentElement.dataset.loading
+    markLoaderSeen()
     if (phase !== LOADER_PHASES.leaving) return
     const t = window.setTimeout(() => setPhase(LOADER_PHASES.done), LOADER_TIMING.exitMs)
     return () => window.clearTimeout(t)
@@ -89,11 +105,11 @@ export function Loader({ firstName }: LoaderProps): ReactElement | null {
       className="group fixed inset-0 z-[100] text-white data-[phase=leaving]:pointer-events-none"
     >
       <div
-        className={`absolute inset-0 ${PANEL} transition-transform duration-[1000ms] ${WIPE_EASE} group-data-[phase=leaving]:-translate-y-full`}
+        className={`absolute inset-0 ${PANEL} transition-transform duration-[800ms] ${WIPE_EASE} group-data-[phase=leaving]:-translate-y-full`}
       >
         <div
           data-testid="loader-curve"
-          className={`absolute top-[calc(100%-1px)] right-[-10%] left-[-10%] h-[16vh] rounded-b-[50%] ${PANEL} transition-[height] duration-[1000ms] ${WIPE_EASE} group-data-[phase=leaving]:h-0`}
+          className={`absolute top-[calc(100%-1px)] right-[-10%] left-[-10%] h-[16vh] rounded-b-[50%] ${PANEL} transition-[height] duration-[800ms] ${WIPE_EASE} group-data-[phase=leaving]:h-0`}
         />
 
         <div className="absolute inset-0 grid place-items-center px-6 transition duration-700 ease-[cubic-bezier(.65,0,.35,1)] group-data-[phase=leaving]:-translate-y-[12vh] group-data-[phase=leaving]:opacity-0">

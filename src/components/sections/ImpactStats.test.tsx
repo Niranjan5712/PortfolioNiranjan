@@ -18,7 +18,7 @@ describe('ImpactStats', () => {
     const region = screen.getByRole('region', { name: 'Impact' })
     expect(within(region).getAllByRole('article')).toHaveLength(profile.stats.length)
     expect(within(region).getByText('75%')).toBeInTheDocument()
-    expect(within(region).getByText('AI products shipped')).toBeInTheDocument()
+    expect(within(region).getByText('AI products delivered')).toBeInTheDocument()
   })
 
   it('counts the visible number up from zero once the card is on screen', () => {
@@ -34,10 +34,10 @@ describe('ImpactStats', () => {
 })
 
 describe('SkillsMarquee', () => {
-  it('duplicates each row for a seamless loop but hides the copy from screen readers', () => {
-    render(<SkillsMarquee rows={[['SQL', 'RAG']]} />)
-    const items = screen.getAllByText('SQL', { selector: 'span' })
-    expect(items).toHaveLength(2)
-    expect(items[1]).toHaveAttribute('aria-hidden', 'true')
+  it('lists each skill once, as still tags', () => {
+    render(<SkillsMarquee skills={['SQL', 'RAG']} />)
+    const list = within(screen.getByRole('region', { name: 'Skills' })).getByRole('list')
+    expect(within(list).getAllByRole('listitem')).toHaveLength(2)
+    expect(screen.getAllByText('SQL')).toHaveLength(1)
   })
 })

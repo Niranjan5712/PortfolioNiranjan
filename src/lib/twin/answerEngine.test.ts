@@ -68,7 +68,7 @@ describe('answerQuestion', () => {
     const a = ask('Tell me about Talk to DB')
     expect(a).toContain('Xerago')
     expect(a).toContain('plain English')
-    expect(a).toMatch(/designed to block 100% of unsafe queries/)
+    expect(a).toMatch(/designed to block every unsafe query, and the target/)
     expect(ask('what is SARA?')).toContain('85 years')
     expect(ask('Tell me about the Examiner')).toContain('an estimated 50–60%')
   })
