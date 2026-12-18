@@ -154,7 +154,7 @@ export function Hero({ content, videoSrc }: HeroProps): ReactElement {
             <SplitWord text={content.lastName} offset={content.firstName.length} />
           </h1>
           <p
-            className="m-0 animate-fade-up text-[clamp(19px,2.2vw,25px)] leading-snug font-semibold tracking-tight text-iris"
+            className="m-0 h-[1.4em] animate-fade-up overflow-hidden text-[clamp(19px,2.2vw,25px)] font-semibold tracking-tight text-iris"
             style={{ animationDelay: '0.9s' }}
             aria-live="off"
           >
