@@ -2,10 +2,11 @@ import { GREETINGS, LOADER_TIMING, greetingDelay, greetingsDurationMs } from '@/
 
 describe('GREETINGS', () => {
   it('opens with Hello and greets in Indian and international scripts', () => {
-    expect(GREETINGS).toHaveLength(4)
+    expect(GREETINGS).toHaveLength(12)
     expect(GREETINGS[0].text).toBe('Hello')
     const texts = GREETINGS.map((g) => g.text)
-    expect(texts).toEqual(expect.arrayContaining(['வணக்கம்', 'नमस्ते']))
+    expect(texts).toEqual(expect.arrayContaining(['வணக்கம்', 'नमस्ते', 'నమస్కారం', 'നമസ്കാരം', 'こんにちは', 'مرحبا']))
+    expect(GREETINGS.find((g) => g.lang === 'ar')?.dir).toBe('rtl')
     expect(new Set(texts).size).toBe(GREETINGS.length)
   })
 })
@@ -18,8 +19,8 @@ describe('greeting timing', () => {
     expect(LOADER_TIMING.greetingMs).toBeGreaterThanOrEqual(200)
   })
 
-  it('keeps the whole intro, greetings plus welcome, under 2 seconds', () => {
-    expect(greetingsDurationMs()).toBe(LOADER_TIMING.firstGreetingMs + 3 * LOADER_TIMING.greetingMs)
-    expect(greetingsDurationMs() + LOADER_TIMING.welcomeMs).toBeLessThanOrEqual(2000)
+  it('keeps the whole greeting run around 3 seconds', () => {
+    expect(greetingsDurationMs()).toBe(LOADER_TIMING.firstGreetingMs + 11 * LOADER_TIMING.greetingMs)
+    expect(greetingsDurationMs()).toBeLessThanOrEqual(3200)
   })
 })

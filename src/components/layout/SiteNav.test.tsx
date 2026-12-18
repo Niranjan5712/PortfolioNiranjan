@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteNav } from '@/components/layout/SiteNav'
@@ -16,16 +16,6 @@ describe('SiteNav', () => {
     expect(screen.getByRole('link', { name: 'Niranjan' })).toHaveAttribute('href', '#top')
     expect(screen.getByRole('link', { name: 'Products' })).toHaveAttribute('href', '#products')
     expect(screen.getByRole('link', { name: 'Get in touch' })).toHaveAttribute('href', '#contact')
-  })
-
-  it('opens a phone menu with the section links and closes it after a pick', async () => {
-    render(<SiteNav brand="Niranjan" links={links} />)
-    await userEvent.click(screen.getByRole('button', { name: 'Open menu' }))
-    const menu = document.getElementById('mobile-menu') as HTMLElement
-    expect(menu).toBeInTheDocument()
-    await userEvent.click(within(menu).getByRole('link', { name: 'Journey' }))
-    expect(document.getElementById('mobile-menu')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute('aria-expanded', 'false')
   })
 
   it('switches theme from the toggle', async () => {

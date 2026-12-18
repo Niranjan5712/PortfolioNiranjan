@@ -14,7 +14,7 @@ export function formatStat(stat: Pick<Stat, 'value' | 'decimals' | 'suffix'>): s
 }
 
 function StatCard({ stat, index }: { stat: Stat; index: number }): ReactElement {
-  const { ref, isRevealed } = useRevealOnce<HTMLElement>({ threshold: 0.15 })
+  const { ref, isRevealed } = useRevealOnce<HTMLElement>({ threshold: 0.4 })
   const value = useCountUp(stat.value, { active: isRevealed, decimals: stat.decimals ?? 0 })
 
   return (
@@ -42,7 +42,7 @@ export function ImpactStats({ stats }: ImpactStatsProps): ReactElement {
       <SectionHeading
         eyebrow="Results"
         title="Results, not roadmaps."
-        description="Over two years building enterprise AI, including the last year and a half owning discovery, prioritisation and delivery. Here is what that work produced."
+        description="Two-plus years building enterprise AI, the last one owning discovery, prioritisation and delivery. Here is what that produced."
       />
       <div className="grid grid-cols-2 gap-[18px] lg:grid-cols-4">
         {stats.map((s, i) => (

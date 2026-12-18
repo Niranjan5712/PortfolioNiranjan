@@ -57,7 +57,7 @@ describe('HowIShip', () => {
   it('shows the ideas-to-products headline and all five steps in order', () => {
     render(<HowIShip steps={profile.process} funnelProducts={funnelProducts} />)
     const region = screen.getByRole('region', { name: 'How I ship' })
-    expect(within(region).getByRole('heading', { level: 2 })).toHaveTextContent('10+ ideas in. 5 products delivered.')
+    expect(within(region).getByRole('heading', { level: 2 })).toHaveTextContent('10+ ideas in. 5 shipped products out.')
     const steps = within(region).getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
     expect(steps.map((t) => t?.split(' · ')[0])).toEqual(['Discover', 'Prioritise', 'Define', 'Prove', 'Ship'])
   })

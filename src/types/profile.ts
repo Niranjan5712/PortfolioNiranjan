@@ -125,8 +125,6 @@ export interface Contact {
   location: string
   linkedin: string
   github: string
-  /** Path or URL to a resume PDF. Leave empty to hide the Resume buttons. */
-  resumeUrl?: string
 }
 
 export interface Skills {

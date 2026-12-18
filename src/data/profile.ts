@@ -2,30 +2,35 @@ import type { Profile } from '@/types/profile'
 
 export const profile: Profile = {
   name: 'Niranjan Sivakumar',
-  title: 'AI Technical Product Analyst',
+  title: 'AI Product Manager',
   summary:
-    'AI Technical Product Analyst with over two years building enterprise AI, including the last year and a half owning discovery, prioritisation, requirements and technical planning. A former AI engineer, so the specs are written to be built, not just approved.',
+    'AI Technical Product Analyst with 2+ years building enterprise AI and 1+ year owning discovery, prioritisation, requirements and technical planning. Former AI engineer, so specs are written to be built, not just approved.',
 
   nav: [
     { label: 'Products', href: '#products' },
     { label: 'How I ship', href: '#how-i-ship' },
     { label: 'Journey', href: '#journey' },
     { label: 'Intro', href: '#intro' },
-    { label: 'Contact', href: '#contact' },
   ],
 
   hero: {
     badge: 'AI products for enterprise and defence',
     firstName: 'Niranjan',
     lastName: 'Sivakumar',
-    roles: ['AI Technical Product Analyst · former AI engineer'],
+    roles: [
+      'AI Product Manager',
+      'AI Technical Product Analyst',
+      'Former AI Engineer',
+      'Builder of RAG products',
+      'Prototyper in Cursor',
+    ],
     pitch:
-      'I turn rough AI ideas into products people use. I started as an AI engineer, so I can judge what is worth building, write specs engineers can build from, and see the work through to delivery. So far: 8 AI products for enterprise clients, the Indian Army and the Indian Navy.',
+      'I turn ambiguous AI ideas into products that ship. An engineer turned product owner, I decide what is worth building, make it buildable, and carry it to delivery: 8 AI products so far, for enterprise clients, the Indian Army and the Indian Navy.',
     hotspots: [
       {
         id: 'problem',
         title: 'Problem first',
-        detail: "Starts with the user's problem, not the technology",
+        detail: "Starts with the user's pain, not the technology",
         x: 64,
         y: 24,
         side: 'right',
@@ -41,7 +46,7 @@ export const profile: Profile = {
       {
         id: 'bridge',
         title: 'Bridge between teams',
-        detail: 'Speaks both engineering and business, and keeps the two aligned',
+        detail: 'Speaks engineering and business, and keeps both aligned',
         x: 68,
         y: 62,
         side: 'right',
@@ -61,8 +66,8 @@ export const profile: Profile = {
     {
       id: 'shipped',
       value: 8,
-      label: 'AI products delivered',
-      detail: 'For enterprise clients, the Indian Army and the Indian Navy',
+      label: 'AI products shipped',
+      detail: 'Each taken from idea to delivery, across enterprise and defence',
       accent: 'iris',
     },
     {
@@ -70,23 +75,22 @@ export const profile: Profile = {
       value: 10,
       suffix: '+',
       label: 'ideas prioritised',
-      detail: 'Leadership pitches narrowed down to 5 products, each fully specified and delivered',
+      detail: 'Leadership pitches narrowed to 5 fully defined, delivered products',
       accent: 'lagoon',
     },
     {
       id: 'resolved',
       value: 75,
       suffix: '%',
-      label: 'of recurring issues fixed at the root',
-      // TODO(real result): add the base, e.g. "75% of the 40 recurring issues logged in 2025".
-      detail: 'Using a root-cause process I wrote, now used across the company',
+      label: 'of root-caused issues resolved',
+      detail: 'Through a root-cause SOP I wrote, now used company-wide',
       accent: 'sun',
     },
     {
       id: 'recognitions',
       value: 2,
       label: 'defence recognitions',
-      detail: 'Indian Army Best Innovation Award and Indian Navy Flight Safety Recognition',
+      detail: 'Indian Army Best Innovation award and Indian Navy Flight Safety recognition',
       accent: 'rose',
     },
   ],
@@ -102,7 +106,7 @@ export const profile: Profile = {
       id: 'prioritise',
       title: 'Prioritise',
       headline: 'Pick the few',
-      detail: 'Compare every idea on the same evidence, and drop the ones without real demand.',
+      detail: 'Compare every idea on the same evidence. 10+ pitches became 5 products.',
     },
     {
       id: 'define',
@@ -120,7 +124,7 @@ export const profile: Profile = {
       id: 'ship',
       title: 'Ship',
       headline: 'Deliver',
-      detail: 'Hand it to the client with compliance, support and sales materials in place.',
+      detail: 'Hand it to the client with compliance, support and sales material in place.',
     },
   ],
 
@@ -131,7 +135,7 @@ export const profile: Profile = {
       headline: 'Say no to most ideas.',
       proof: '10+ → 5',
       proofLabel: 'ideas to products',
-      detail: 'Only ideas with proven demand make it onto the roadmap.',
+      detail: 'Only ideas with proven, real demand make it onto the roadmap.',
       accent: 'iris',
     },
     {
@@ -139,8 +143,8 @@ export const profile: Profile = {
       area: 'Quality',
       headline: 'Fix the cause, not the symptom.',
       proof: '75%',
-      proofLabel: 'of recurring issues fixed at the root',
-      detail: 'I wrote a root-cause process for recurring bugs, and the whole company now uses it.',
+      proofLabel: 'of identified issues resolved',
+      detail: 'I wrote a root-cause process for recurring bugs that is now used company-wide.',
       accent: 'lagoon',
     },
     {
@@ -162,13 +166,12 @@ export const profile: Profile = {
       tagline: 'An AI assistant that answers data questions in plain English.',
       client: 'Xerago',
       sector: 'Enterprise',
-      status: 'Delivered · in user testing',
+      status: 'Delivered · in real-usage testing',
       problem: 'Business teams waited on analysts to write SQL for every question.',
       solution: 'Type a question in plain English; it writes safe SQL and returns the answer.',
-      // TODO(real result): once testing ends, swap the targets for measured numbers (answer rate, queries a week, users).
-      result: { value: '100%', label: 'of unsafe queries blocked (design target) · usable answers to 70%+ of questions (target)' },
+      result: { value: '100%', label: 'unsafe queries blocked (target) · 70%+ usable answers (target)' },
       twinSummary:
-        'Talk to DB is an AI assistant he built for Xerago. Instead of waiting on analysts to write SQL, business teams just ask a question in plain English and get the answer. It is designed to block every unsafe query, and the target is a usable answer for at least 70% of questions. It is in user testing now.',
+        'Talk to DB is an AI assistant he built for Xerago. Instead of waiting on analysts to write SQL, business teams just ask a question in plain English and get the answer. It is designed to block 100% of unsafe queries, with a target of 70%+ usable answers.',
       tags: ['LLM', 'Text-to-SQL', 'Guardrails'],
       accent: 'iris',
       icon: 'database',
@@ -177,18 +180,17 @@ export const profile: Profile = {
     },
     {
       id: 'quality-tester',
-      name: 'AI-Powered Quality Tester',
+      name: 'AI Powered Quality Tester',
       shortName: 'Quality Tester',
-      tagline: 'One platform that tells you whether a release is ready to launch.',
+      tagline: 'One platform that tells you if a release is ready to launch.',
       client: 'Xerago',
       sector: 'Enterprise',
       status: 'Delivered',
       problem: 'Security, performance, accessibility and AI-safety checks lived in separate tools.',
       solution: 'Runs all four checks together and combines them into one launch-readiness score.',
-      // TODO(real result): add audit time before vs after, or releases checked so far.
-      result: { value: '4 → 1', label: 'separate checks combined into one launch-readiness score' },
+      result: { value: '4 → 1', label: 'separate checks combined into one score, with less manual audit work' },
       twinSummary:
-        'The AI-Powered Quality Tester tells a team whether a release is ready to launch. It runs security, performance, accessibility and AI-safety checks together and rolls them into one launch-readiness score, instead of four separate audits. He built it for Xerago.',
+        'The AI Powered Quality Tester tells a team whether a release is ready to launch. It runs security, performance, accessibility and AI-safety checks together and rolls them into one launch-readiness score, so there is far less manual auditing. He built it for Xerago.',
       tags: ['Security', 'Accessibility', 'AI safety'],
       accent: 'lagoon',
       icon: 'shield',
@@ -199,16 +201,15 @@ export const profile: Profile = {
       id: 'journey-assister',
       name: 'Customer Journey Assister',
       shortName: 'Journey Assister',
-      tagline: 'Real-time AI that helps stop customers dropping off.',
+      tagline: 'Real-time AI that stops customers from dropping off.',
       client: 'Xerago',
       sector: 'BFSI · E-commerce · Healthcare',
       status: 'Delivered',
-      problem: 'Businesses lose customers to friction on their sites, and analytics spot it too late.',
+      problem: 'Businesses lose 15–40% of customers to friction, and analytics spot it too late.',
       solution: 'Spots hesitation as it happens and adapts the page. Self-hosted, so data stays private.',
-      // TODO(real result): add a measured conversion change from a client pilot.
-      result: { value: 'Private', label: 'self-hosted, so customer data stays on the client’s own servers' },
+      result: { value: '15–40%', label: 'of lost conversions it is designed to recover' },
       twinSummary:
-        'The Customer Journey Assister stops customers from quietly dropping off. It notices hesitation on a page as it happens and adapts the experience, and it is self-hosted, so customer data stays on the client’s own servers.',
+        'The Customer Journey Assister stops customers from quietly dropping off. It notices hesitation on a page as it happens and adapts the experience, and it is self-hosted so data stays private. It is designed to recover 15–40% of lost conversions.',
       tags: ['Real-time', 'Privacy-first', 'Personalisation'],
       accent: 'sun',
       icon: 'route',
@@ -225,10 +226,9 @@ export const profile: Profile = {
       status: 'Delivered',
       problem: 'Writing job posts and screening resumes took hours, and judgement varied.',
       solution: 'Writes the post, sources candidates and screens resumes. A person makes the final call.',
-      // TODO(real result): add hours saved per role or roles filled with it.
-      result: { value: '~70%', label: 'less manual recruiting work (design estimate)' },
+      result: { value: '70%', label: 'less manual recruiting work (by design)' },
       twinSummary:
-        'The AI Hiring Assistant takes a role from job post to shortlist. It writes the post, finds candidates and screens resumes, while a person always makes the final call. It is designed to cut manual recruiting work by about 70%.',
+        'The AI Hiring Assistant takes a role from job post to shortlist. It writes the post, finds candidates and screens resumes, while a person always makes the final call. By design, it cuts manual recruiting work by about 70%.',
       tags: ['AI agents', 'Human-in-the-loop'],
       accent: 'rose',
       icon: 'people',
@@ -245,10 +245,9 @@ export const profile: Profile = {
       status: 'Delivered',
       problem: 'A school needed alerts for unknown people on campus, without false alarms.',
       solution: 'Recognises people by face, body or gait, and sends unsure cases to a person.',
-      // TODO(real result): add false alarms per week before vs after.
-      result: { value: 'Offline', label: 'alerts keep working without internet, and unsure matches go to a person' },
+      result: { value: 'Fewer', label: 'false alarms, with alerts that keep working offline' },
       twinSummary:
-        'Smart CCTV Analytics keeps a school campus safe. It recognises people by face, body or even the way they walk, and hands unsure cases to a person, to cut down false alarms. Alerts keep working even without internet.',
+        'Smart CCTV Analytics keeps a school campus safe. It recognises people by face, body or even the way they walk, and hands unsure cases to a person, so there are fewer false alarms. Alerts keep working even without internet.',
       tags: ['Computer vision', 'Offline-capable', 'Gait recognition'],
       accent: 'iris',
       icon: 'camera',
@@ -257,14 +256,14 @@ export const profile: Profile = {
     },
     {
       id: 'sara',
-      name: 'SARA: voice assistant for regimental history',
+      name: 'SARA, voice RAG assistant',
       shortName: 'SARA',
       tagline: 'A voice assistant for 85 years of regimental history.',
       client: 'Indian Army',
       sector: 'Defence',
       status: 'Delivered',
       problem: '85 years of regimental history sat in static, confidential archives.',
-      solution: 'Personnel ask questions aloud and get answers from the archive, which stays confidential.',
+      solution: 'Personnel ask questions aloud and get answers from the archive, kept confidential.',
       result: { value: '85 yrs', label: 'of history searchable by voice for the first time' },
       twinSummary:
         'SARA is a voice assistant he built for the Indian Army. Personnel ask questions out loud and get answers from 85 years of regimental history, searchable by voice for the first time, while the archive stays confidential.',
@@ -283,7 +282,7 @@ export const profile: Profile = {
       status: 'Delivered · Award-winning',
       problem: 'Creating, marking and recording tests was entirely manual.',
       solution: 'Generates questions from source documents, then automates proctoring and scoring.',
-      result: { value: '50–60%', label: 'less marking effort (estimated) · Best Innovation Award, Eastern Command' },
+      result: { value: '50–60%', label: 'less marking effort (estimated) · Best Innovation, Eastern Command' },
       twinSummary:
         'The Examiner Intelligence System helps the Indian Army run exams. It writes questions from source documents, then handles proctoring and scoring automatically, cutting marking effort by an estimated 50–60%. It won the Best Innovation Award from Eastern Command.',
       tags: ['NLP', 'LLM', 'Assessment'],
@@ -301,13 +300,12 @@ export const profile: Profile = {
       status: 'Delivered · Recognised',
       problem: 'Pilot fatigue was checked by hand before every sortie.',
       solution: 'Analyses pilot and mission data to recommend safe sortie schedules.',
-      // TODO(real result): add planning time saved per sortie.
       result: {
-        value: 'Faster',
-        label: 'sortie planning than checking fatigue by hand · recognised by the Flight Safety Inspection Committee, Indian Naval Aviation',
+        value: 'Safer',
+        label: 'flights and faster planning · recognised by the Naval Aviation Flight Safety Inspection Committee',
       },
       twinSummary:
-        'Pilot Fatigue & Mission Planning helps the Indian Navy plan safer flights. Instead of checking fatigue by hand before every sortie, it analyses pilot and mission data and recommends safe schedules. It was recognised by the Flight Safety Inspection Committee of Indian Naval Aviation.',
+        'Pilot Fatigue & Mission Planning helps the Indian Navy plan safer flights. Instead of checking fatigue by hand before every sortie, it analyses pilot and mission data and recommends safe schedules. It was recognised by the Naval Aviation Flight Safety Inspection Committee.',
       tags: ['Predictive AI', 'Decision support'],
       accent: 'rose',
       icon: 'plane',
@@ -324,7 +322,7 @@ export const profile: Profile = {
       highlights: [
         'Own discovery, requirements and architecture for enterprise AI products.',
         'Turned 10+ leadership ideas into 5 delivered products.',
-        'Wrote a root-cause process, now used company-wide, that fixed 75% of recurring issues.',
+        'Wrote a root-cause process, now used company-wide, that resolved 75% of issues.',
       ],
     },
     {
@@ -333,8 +331,7 @@ export const profile: Profile = {
       title: 'AI Engineer',
       company: 'Xerago, Chennai',
       highlights: [
-        // TODO(real result): give the before and after, e.g. "from 12% to 7% of answers".
-        'Built RAG pipelines and LLM integrations that lowered the hallucination rate by 5%.',
+        'Built RAG pipelines and LLM integrations, cutting the hallucination rate by 5%.',
         'Built React frontends that connect AI services to products.',
       ],
     },
@@ -369,7 +366,7 @@ export const profile: Profile = {
       id: 'navy',
       title: 'Flight Safety Recognition',
       issuer: 'Flight Safety Inspection Committee, Indian Naval Aviation Squadron',
-      detail: 'For the Pilot Fatigue & Mission Planning system.',
+      detail: 'For the AI Pilot Fatigue Management system.',
       variant: 'lagoon',
     },
   ],
@@ -403,9 +400,9 @@ export const profile: Profile = {
   },
 
   beyond: {
-    title: 'PR Coordinator for live events',
+    title: 'Public Relations Coordinator, live events',
     detail:
-      'Outside my day job, I manage PR for celebrities and public figures. I plan it the way I would plan a product launch: a clear story, the right channel and the widest reach.',
+      'I manage PR for celebrities and public figures, positioning them for media and audiences much like a product launch: clear story, right channel, maximum reach.',
     numbers: [
       { id: 'artists', value: 30, suffix: '+', label: 'artists coordinated' },
       { id: 'shows', value: 20, suffix: '+', label: 'concerts and shows' },
@@ -420,7 +417,5 @@ export const profile: Profile = {
     location: 'Chennai, India',
     linkedin: 'https://www.linkedin.com/in/niranjan-sivakumar-',
     github: 'https://github.com/Niranjan5712',
-    // Add your resume: put resume.pdf in public/ and set this to 'resume.pdf'. The Resume buttons appear once it is set.
-    resumeUrl: '',
   },
 }

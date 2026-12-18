@@ -4,16 +4,15 @@ import { SectionHeading } from '@/components/common/SectionHeading'
 import { CodeToRoadmap } from '@/components/sections/journey/CodeToRoadmap'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
-import type { Education, Role } from '@/types/profile'
+import type { Role } from '@/types/profile'
 
 interface JourneyProps {
   roles: Role[]
-  education?: Education
 }
 
 const TIMELINE_START = 'top 70%'
 
-export function Journey({ roles, education }: JourneyProps): ReactElement {
+export function Journey({ roles }: JourneyProps): ReactElement {
   const reducedMotion = usePrefersReducedMotion()
   const timelineRef = useRef<HTMLDivElement>(null)
 
@@ -50,7 +49,7 @@ export function Journey({ roles, education }: JourneyProps): ReactElement {
             eyebrow="The journey"
             className="mb-0"
             title="From building models to deciding what’s worth building."
-            description="Three years ago I was training models. Today I decide which ones are worth building."
+            description="I started as an AI engineer, so my specs are buildable and I can prototype ideas myself."
           />
           <CodeToRoadmap />
         </div>
@@ -69,7 +68,7 @@ export function Journey({ roles, education }: JourneyProps): ReactElement {
                 data-role
                 className="group/role relative pb-13 pl-[50px] before:absolute before:top-1.5 before:left-[3px] before:size-[18px] before:rounded-full before:border-[3px] before:border-iris before:bg-iris before:shadow-[0_0_0_6px_var(--iris-soft)] before:transition-all before:duration-500 data-[active=false]:before:scale-75 data-[active=false]:before:border-line data-[active=false]:before:bg-surface data-[active=false]:before:shadow-none"
               >
-                <div className="transition duration-700 ease-out-expo group-data-[active=false]/role:translate-x-4 group-data-[active=false]/role:opacity-60">
+                <div className="transition duration-700 ease-out-expo group-data-[active=false]/role:translate-x-4 group-data-[active=false]/role:opacity-35">
                   <p className="m-0 text-sm text-ink-soft">{r.period}</p>
                   <h3 className="m-0 mt-1 mb-0.5 text-2xl leading-tight tracking-[-0.02em]">{r.title}</h3>
                   <p className="m-0 mb-2.5 text-base font-semibold text-iris">{r.company}</p>
@@ -82,15 +81,6 @@ export function Journey({ roles, education }: JourneyProps): ReactElement {
               </li>
             ))}
           </ol>
-          {education && (
-            <div data-education className="relative mt-1 pl-[50px]">
-              <p className="m-0 text-[12px] font-semibold tracking-[0.14em] text-ink-soft uppercase">Education</p>
-              <h3 className="m-0 mt-1 mb-0.5 text-xl leading-tight tracking-[-0.02em]">{education.degree}</h3>
-              <p className="m-0 text-base text-ink-soft">
-                {education.school} · {education.period}
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </Section>

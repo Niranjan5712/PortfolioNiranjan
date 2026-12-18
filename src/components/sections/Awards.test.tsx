@@ -17,7 +17,7 @@ describe('Awards', () => {
     expect(screen.getAllByRole('article')).toHaveLength(2)
     expect(screen.getByRole('heading', { name: 'Best Innovation Award' })).toBeInTheDocument()
     expect(screen.getByText(/Eastern Command, Indian Army/)).toBeInTheDocument()
-    expect(screen.getByText(/Pilot Fatigue & Mission Planning/)).toBeInTheDocument()
+    expect(screen.getByText(/Pilot Fatigue Management/)).toBeInTheDocument()
   })
 
   it('flies a jet over the cards, trailing a decorative contrail', () => {

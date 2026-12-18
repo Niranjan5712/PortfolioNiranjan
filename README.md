@@ -1,22 +1,32 @@
-# Niranjan Sivakumar · portfolio
+# React + TypeScript + Vite
 
-The source for my portfolio site: **https://niranjan5712.github.io/PortfolioNiranjan/**
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-I'm an AI Technical Product Analyst in Chennai. The site covers the 8 AI products I've helped take from idea to delivery for enterprise clients, the Indian Army and the Indian Navy, and how I decide what's worth building.
+Currently, two official plugins are available:
 
-## Built with
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-React 19, TypeScript, Vite, Tailwind CSS, GSAP and Jest. Every push to `main` runs the tests, builds the site and publishes it to GitHub Pages.
+## React Compiler
 
-## Run it locally
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-```bash
-npm install
-npm run dev     # local preview
-npm test        # unit tests
-npm run build   # production build in dist/
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
 
-## Editing the content
-
-All text lives in `src/data/profile.ts`. Lines marked `TODO(real result)` are where measured outcomes go once they're available. To show a Resume button, add `public/resume.pdf` and set `contact.resumeUrl` to `'resume.pdf'`.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

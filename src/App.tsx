@@ -22,21 +22,9 @@ import { useSmoothScroll } from '@/hooks/useSmoothScroll'
 import { useTwinChat } from '@/hooks/useTwinChat'
 
 const funnelProducts = profile.products.filter((p) => p.inFunnel).map((p) => p.shortName)
-const coreSkills = [
-  'Product Discovery',
-  'Prioritisation',
-  'PRD Writing',
-  'Roadmapping',
-  'Stakeholder Alignment',
-  'LLM Product Design',
-  'RAG Systems',
-  'AI Agents',
-  'AI Evals & Quality Metrics',
-  'Guardrails & AI Safety',
-  'Product Analytics',
-  'SQL',
-  'Python',
-  'Rapid AI Prototyping',
+const skillRows = [
+  [...profile.skills.product, ...profile.skills.analytics],
+  profile.skills.aiProduct,
 ]
 
 export function App(): ReactElement {
@@ -50,12 +38,12 @@ export function App(): ReactElement {
       <SiteNav brand={profile.hero.firstName} links={profile.nav} />
       <main className="relative z-[1]">
         <Hero content={profile.hero} videoSrc={MEDIA.hero3d} />
-        <SkillsMarquee skills={coreSkills} />
+        <SkillsMarquee rows={skillRows} />
         <ImpactStats stats={profile.stats} />
         <HowIShip steps={profile.process} funnelProducts={funnelProducts} />
         <OperatingPrinciples principles={profile.principles} />
         <ProductLine products={profile.products} />
-        <Journey roles={profile.roles} education={profile.education} />
+        <Journey roles={profile.roles} />
         <Awards awards={profile.awards} />
         <IntroVideo src={MEDIA.intro} label={MEDIA.introLabel} duration={MEDIA.introDuration} />
         <Beyond content={profile.beyond} />

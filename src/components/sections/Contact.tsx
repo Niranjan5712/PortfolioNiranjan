@@ -17,7 +17,7 @@ export function Contact({ contact }: ContactProps): ReactElement {
           what’s next.
         </h2>
         <p className="mx-auto mb-[34px] max-w-[46ch] text-[19px] text-ink-soft">
-          I build AI products that people trust and actually use. If your team is working on that, let’s talk.
+          Building AI products people trust and actually use. If that’s what you’re working on, let’s talk.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Magnetic>
@@ -25,15 +25,6 @@ export function Contact({ contact }: ContactProps): ReactElement {
               <a href={`mailto:${contact.email}`}>Email me</a>
             </Button>
           </Magnetic>
-          {contact.resumeUrl && (
-            <Magnetic>
-              <Button asChild size="pill" variant="outline">
-                <a href={contact.resumeUrl} target="_blank" rel="noopener noreferrer">
-                  Resume (PDF)
-                </a>
-              </Button>
-            </Magnetic>
-          )}
           <Magnetic>
             <Button asChild size="pill" variant="outline">
               <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">

@@ -9,16 +9,15 @@ describe('Hero', () => {
   it('exposes the full name as the h1 accessible name and the pitch', () => {
     render(<Hero content={profile.hero} videoSrc="/media/hero-3d.mp4" />)
     expect(screen.getByRole('heading', { level: 1, name: 'Niranjan Sivakumar' })).toBeInTheDocument()
-    expect(screen.getByText(/turn rough AI ideas into products people use/i)).toBeInTheDocument()
+    expect(screen.getByText(/turn ambiguous AI ideas into products that ship/i)).toBeInTheDocument()
   })
 
-  it('shows one fixed role line that does not rotate', () => {
+  it('cycles through the role titles', () => {
     jest.useFakeTimers()
     render(<Hero content={profile.hero} videoSrc="/media/hero-3d.mp4" />)
-    expect(profile.hero.roles).toHaveLength(1)
     expect(screen.getByText(profile.hero.roles[0])).toBeInTheDocument()
-    act(() => jest.advanceTimersByTime(6000))
-    expect(screen.getByText(profile.hero.roles[0])).toBeInTheDocument()
+    act(() => jest.advanceTimersByTime(2800))
+    expect(screen.getByText(profile.hero.roles[1])).toBeInTheDocument()
     jest.useRealTimers()
   })
 
